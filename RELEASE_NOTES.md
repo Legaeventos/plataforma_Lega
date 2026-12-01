@@ -1,3 +1,10 @@
+# v2.4.0 — Duração, hora extra e evento sob medida no orçamento
+
+- Orçamento: bloco "Duração e hora extra" com Duração da festa, Horas extras e Valor de cada hora extra. Vêm preenchidos pelo pacote (Kids/Básico 3h, Tour/Transcender 4h; hora extra Básico R$ 450, Tour R$ 700, Transcender R$ 750) e podem ser alterados na negociação. Trocar o pacote preenche de novo.
+- A duração e o valor da hora extra do orçamento valem também no PDF e no contrato (duração total e cláusula de hora extra).
+- Pacote "Sob medida" para corporativos e eventos com venda de ingressos: valor por convidado, valor fixo (espaço e estrutura), duração, hora extra e o que está incluso (gastronomia e estrutura, um item por linha) definidos no próprio orçamento.
+- Novo tipo de evento: "Evento com venda de ingressos".
+
 # v2.3.0 — Perdas na festa
 
 - Consumo da festa: botão "⚠️ ＋ Perda / quebra". A linha de perda tem produto, quantidade e motivo; pode repetir um produto que já está no consumo normal.

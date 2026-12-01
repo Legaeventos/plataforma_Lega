@@ -438,3 +438,10 @@
 .es-item--perda{background:#fff6f3;border-color:#f3cfc2;grid-template-columns:minmax(220px,2.2fr) minmax(120px,1fr) minmax(220px,2.4fr)}
 .es-item__perda-info{grid-column:1/-1;margin:-4px 0 0;font-size:.78rem}
 @media(max-width:900px){.es-item--perda{grid-template-columns:1fr 1fr}.es-item__motivo{grid-column:1/-1}}
+/* v2.4.0 — duração, hora extra e sob medida */
+.form-subgrupo{margin-top:14px;padding:14px 16px;border-radius:14px;background:#faf7fc;border:1px solid #eee5f3}
+.form-subgrupo h4{margin:0 0 2px;font-size:1rem}.form-subgrupo .es-dica{margin:0 0 10px}
+.form-grid--3{grid-template-columns:repeat(3,minmax(0,1fr))}
+.sob-medida{background:#fff8ef;border-color:#f1dfc4}
+.sob-medida textarea{width:100%;box-sizing:border-box;padding:9px 11px;border:1px solid #ddd2e5;border-radius:10px;font:inherit}
+@media(max-width:760px){.form-grid--3{grid-template-columns:1fr}}
