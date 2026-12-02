@@ -1,3 +1,9 @@
+# v2.4.1 — Capa do orçamento e doces do Básico
+
+- Capa do orçamento: a foto fica em cima e o texto embaixo, sem se sobrepor. Antes, ao salvar o PDF, o título e a mensagem podiam ficar por cima da foto. Títulos longos usam letra um pouco menor.
+- As fotos do orçamento agora saem no PDF mesmo com a opção "Gráficos de fundo" desligada na janela de impressão.
+- Pacotes Lega Kids e Lega Básico: a decoração mostra "Bolo e doces tradicionais" (antes "Bolo e doces personalizados com nome e idade", que é dos pacotes Tour e Transcender).
+
 # v2.4.0 — Duração, hora extra e evento sob medida no orçamento
 
 - Orçamento: bloco "Duração e hora extra" com Duração da festa, Horas extras e Valor de cada hora extra. Vêm preenchidos pelo pacote (Kids/Básico 3h, Tour/Transcender 4h; hora extra Básico R$ 450, Tour R$ 700, Transcender R$ 750) e podem ser alterados na negociação. Trocar o pacote preenche de novo.

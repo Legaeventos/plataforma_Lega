@@ -61,6 +61,11 @@ const DECORACAO = [
   'Bolo e doces personalizados com nome e idade'
 ];
 
+// Pacotes Kids e Básico têm doces tradicionais; os demais, doces personalizados.
+const decoracaoDo = pacote => /kids|b[aá]sico/i.test(String(pacote || ''))
+  ? DECORACAO.map(x => /^Bolo e doces/.test(x) ? 'Bolo e doces tradicionais' : x)
+  : DECORACAO;
+
 // ícones simples em linha (sem dependências)
 const ICON = {
   pessoas: '<svg viewBox="0 0 24 24"><path d="M16 11a4 4 0 1 0-8 0 4 4 0 0 0 8 0Zm-11 9c.8-3.2 3.6-5 7-5s6.2 1.8 7 5"/></svg>',
@@ -108,13 +113,14 @@ h1,h2,h3{font-family:Fraunces,Georgia,serif;font-weight:700;margin:0;color:var(-
 .eyebrow{font:800 9.5px Inter,sans-serif;letter-spacing:.18em;text-transform:uppercase;color:var(--uva)}
 .rodape{position:absolute;left:16mm;right:16mm;bottom:9mm;display:flex;justify-content:space-between;font-size:9.5px;color:var(--suave)}
 /* ---------- capa ---------- */
-.capa .foto{position:absolute;inset:0 0 auto 0;height:200mm;background:center/cover no-repeat}
-.capa .foto::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(58,29,79,.55) 0%,rgba(58,29,79,0) 32%,rgba(58,29,79,0) 60%,var(--creme) 100%)}
+.capa .foto{position:absolute;inset:0 0 auto 0;height:148mm;overflow:hidden;border-radius:0 0 28px 28px}
+.capa .foto img{width:100%;height:100%;object-fit:cover;display:block}
+.capa .foto::after{content:"";position:absolute;inset:0 0 auto 0;height:45mm;background:linear-gradient(180deg,rgba(58,29,79,.55),rgba(58,29,79,0))}
 .capa .logo{position:absolute;top:13mm;left:16mm;width:44mm;filter:brightness(0) invert(1) drop-shadow(0 2px 8px rgba(0,0,0,.25))}
 .capa .selo{position:absolute;top:15mm;right:16mm;background:rgba(255,255,255,.92);color:var(--uva);border-radius:999px;padding:7px 14px;font:800 9.5px Inter,sans-serif;letter-spacing:.14em}
-.capa .texto{position:absolute;left:16mm;right:16mm;bottom:22mm}
+.capa .texto{position:absolute;left:16mm;right:16mm;top:158mm}
 .capa .para{font:600 13px Inter,sans-serif;color:var(--uva);margin-bottom:3mm}
-.capa h1{font-size:54px;line-height:1.02;max-width:170mm}
+.capa h1{font-size:50px;line-height:1.02;max-width:178mm}.capa h1.longo{font-size:40px}
 .capa .lead{font-size:14.5px;line-height:1.6;color:var(--suave);max-width:150mm;margin:5mm 0 8mm}
 .fatos{display:grid;grid-template-columns:repeat(4,1fr);gap:3mm}
 .fato{background:#fff;border:1px solid var(--linha);border-radius:14px;padding:4mm 4mm 3.6mm}
@@ -132,7 +138,7 @@ h1,h2,h3{font-family:Fraunces,Georgia,serif;font-weight:700;margin:0;color:var(-
 .bloco{display:grid;grid-template-columns:66mm 1fr;gap:6mm;align-items:stretch;margin-bottom:5mm}
 .bloco.inv{grid-template-columns:1fr 66mm}.bloco.inv .fotos{order:2}
 .fotos{display:grid;gap:2.5mm;grid-template-columns:1fr 1fr;grid-template-rows:38mm 27mm}
-.fotos div{border-radius:14px;background:center/cover no-repeat}
+.fotos div{border-radius:14px;overflow:hidden;background:#eee}.fotos div img{width:100%;height:100%;object-fit:cover;display:block}
 .fotos div:first-child{grid-column:1/3}
 .conteudo{background:#fff;border:1px solid var(--linha);border-radius:18px;padding:6mm 7mm;display:flex;flex-direction:column;justify-content:center}
 .conteudo h3{font-size:19px;margin:1.5mm 0 3mm}
@@ -174,12 +180,12 @@ h1,h2,h3{font-family:Fraunces,Georgia,serif;font-weight:700;margin:0;color:var(-
 ${previa ? '<style>.barra{display:none}body{background:transparent}.pagina{margin:0 auto 6mm!important;transform:none!important}</style>' : ''}<div class="barra"><a class="zap" href="${esc(linkWhats)}" target="_blank" rel="noopener">WhatsApp</a><button class="imprimir" onclick="window.print()">Salvar PDF</button></div>
 
 <section class="pagina capa">
-  <div class="foto" style="background-image:url('${foto(P.capa)}')"></div>
+  <div class="foto"><img src="${esc(foto(P.capa))}" alt=""></div>
   <img class="logo" src="${base}assets/logo/logo-lega.png" alt="Lega Eventos">
   <span class="selo">PROPOSTA ${q.versao ? 'V' + q.versao : ''}</span>
   <div class="texto">
     <div class="para">Proposta especial para ${esc(q.cliente || '')}</div>
-    <h1>${esc(titulo)}</h1>
+    <h1 class="${String(titulo).length > 22 ? 'longo' : ''}">${esc(titulo)}</h1>
     <p class="lead">${P.mensagem ? esc(P.mensagem) : `${primeiroNome(q.cliente) ? esc(primeiroNome(q.cliente)) + ', p' : 'P'}reparamos cada detalhe para que ${esc(dataLonga(q.data))} seja um dia para guardar no coração. Você aproveita a festa; a Lega cuida de todo o resto.`}</p>
     <div class="fatos">
       <div class="fato">${ICON.calendario}<small>Data</small><strong>${esc(dataCurta(q.data))}</strong></div>
@@ -195,15 +201,15 @@ ${previa ? '<style>.barra{display:none}body{background:transparent}.pagina{margi
 <section class="pagina miolo">
   <header><div><span class="eyebrow">O que está incluso</span><h2>Tudo pronto para<br>você só aproveitar</h2><p>${convidados} convidados, ${calc.duracao} horas de festa e uma equipe cuidando de cada detalhe, da recepção ao último docinho.</p></div><span class="pacote">${esc(q.pacote || '')}</span></header>
   <div class="bloco">
-    <div class="fotos">${P.gastronomia.map(n => `<div style="background-image:url('${foto(n)}')"></div>`).join('')}</div>
+    <div class="fotos">${P.gastronomia.map(n => `<div><img src="${esc(foto(n))}" alt=""></div>`).join('')}</div>
     <div class="conteudo"><span class="eyebrow">Gastronomia</span><h3>Sabores que os convidados comentam</h3><ul>${li(cfg.gastronomia)}</ul></div>
   </div>
   <div class="bloco inv">
-    <div class="fotos">${P.decoracao.map(n => `<div style="background-image:url('${foto(n)}')"></div>`).join('')}</div>
-    <div class="conteudo"><span class="eyebrow">Decoração</span><h3>O cenário do tema escolhido</h3><ul>${li(DECORACAO)}</ul><p>Lembrancinhas, centros de mesa e itens extras de decoração podem ser combinados à parte.</p></div>
+    <div class="fotos">${P.decoracao.map(n => `<div><img src="${esc(foto(n))}" alt=""></div>`).join('')}</div>
+    <div class="conteudo"><span class="eyebrow">Decoração</span><h3>O cenário do tema escolhido</h3><ul>${li(decoracaoDo(q.pacote))}</ul><p>Lembrancinhas, centros de mesa e itens extras de decoração podem ser combinados à parte.</p></div>
   </div>
   <div class="bloco">
-    <div class="fotos">${P.espaco.map(n => `<div style="background-image:url('${foto(n)}')"></div>`).join('')}</div>
+    <div class="fotos">${P.espaco.map(n => `<div><img src="${esc(foto(n))}" alt=""></div>`).join('')}</div>
     <div class="conteudo"><span class="eyebrow">Espaço e equipe</span><h3>Conforto para as crianças e para a família</h3><ul>${li(cfg.estrutura)}</ul></div>
   </div>
   <div class="rodape"><span>Lega Eventos</span><span>Momentos especiais merecem um cenário especial</span></div>
