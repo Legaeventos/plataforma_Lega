@@ -9,6 +9,7 @@
 // de armazenamento, apenas são acrescentados campos às versões do contrato.
 
 import { readJSON, writeJSON } from '../../js/storage.js';
+import { docesDoPacote } from '../../core/engine/pricing.js';
 
 export const CONTRATADA_KEY = 'lega.contratada';
 export const TEMPLATE_VERSAO = 2;
@@ -366,6 +367,14 @@ function qualificacaoContratada(ct) {
   return `<b>${esc(ct.razaoSocial)}</b>${ct.nomeFantasia ? ` (nome fantasia ${esc(ct.nomeFantasia)})` : ''}, pessoa jurídica de direito privado, inscrita no CNPJ sob o nº ${esc(ct.cnpj)}, com sede em ${end || '________________________'}${ct.telefone ? `, telefone ${esc(ct.telefone)}` : ''}${ct.email ? `, e-mail ${esc(ct.email)}` : ''}${rep}`;
 }
 
+// Item do bolo/doces na decoração, de acordo com o pacote escolhido.
+function mesaBoloDoces(pacote) {
+  const tipo = docesDoPacote(pacote);
+  if (tipo === 'tradicionais') return 'bolo e doces tradicionais na mesa principal; ';
+  if (tipo === 'personalizados') return 'bolo e doces personalizados na mesa principal, com nome e idade e/ou imagem do tema; ';
+  return '';
+}
+
 /**
  * Monta o HTML completo do contrato.
  * ctx = { snap, eventId, calc:{duracao}, cfg, rascunho }
@@ -439,7 +448,7 @@ export function contractHTML({ snap, eventId, calc, cfg, rascunho = false }) {
   <h2>Cláusula ${cl()} — Do objeto</h2>
   <p class="clausula">O presente contrato tem por objeto a prestação, pela CONTRATADA, de serviços de festa e evento na data, horário e local indicados no quadro acima, compreendendo o pacote <b>${esc(q.pacote || '')}</b>, com os seguintes itens:</p>
   <ul class="servicos">${servicos}</ul>
-  <p class="clausula"><b>Parágrafo primeiro:</b> A CONTRATADA disponibilizará a decoração padrão do pacote no Painel de LED, composta por: painel MDF com LED; painel de fundo em voal ou de folhas verdes; 1 painel redondo de 1,5 m e/ou 1 painel romano e/ou painel romano branco 3D; 1 arco orgânico de balões de 1,50 m; 2 a 3 cilindros e/ou mesa; tapete; bolo e doces personalizados na mesa principal, com nome e idade e/ou imagem do tema; bandejas; escada ou mesa de MDF para lembrancinhas.</p>
+  <p class="clausula"><b>Parágrafo primeiro:</b> A CONTRATADA disponibilizará a decoração padrão do pacote no Painel de LED, composta por: painel MDF com LED; painel de fundo em voal ou de folhas verdes; 1 painel redondo de 1,5 m e/ou 1 painel romano e/ou painel romano branco 3D; 1 arco orgânico de balões de 1,50 m; 2 a 3 cilindros e/ou mesa; tapete; ${mesaBoloDoces(q.pacote)}bandejas; escada ou mesa de MDF para lembrancinhas.</p>
   <p class="clausula"><b>Parágrafo segundo:</b> Demais itens de decoração, lembrancinhas e centros de mesa são de responsabilidade do CONTRATANTE. A CONTRATADA não fornece alimentos nem embalagens para viagem.</p>
   ${q.observacoes ? `<p class="clausula"><b>Parágrafo terceiro:</b> Condições específicas acordadas: ${esc(q.observacoes)}</p>` : ''}
 

@@ -47,6 +47,16 @@ export const CONFIG_PADRAO = {
   }
 };
 
+// Tipo de bolo/doces da mesa principal conforme o pacote.
+// Kids e Básico: tradicionais. Tour e Transcender: personalizados (nome e idade).
+// Sob medida: nada fixo — vale o que foi digitado no orçamento.
+export function docesDoPacote(pacote) {
+  const p = String(pacote || '');
+  if (/sob medida/i.test(p)) return null;
+  if (/kids|b[aá]sico/i.test(p)) return 'tradicionais';
+  return 'personalizados';
+}
+
 function nowISO(){return new Date().toISOString()}
 
 // Aplica um unico reajuste percentual sobre uma tabela de origem,

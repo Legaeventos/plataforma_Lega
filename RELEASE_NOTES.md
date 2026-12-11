@@ -1,3 +1,9 @@
+# v2.4.2 — Contrato segue o pacote nos doces
+
+- Cláusula do objeto (parágrafo primeiro): Lega Kids e Lega Básico agora saem com "bolo e doces tradicionais na mesa principal"; Tour e Transcender continuam com "bolo e doces personalizados, com nome e idade e/ou imagem do tema"; Sob medida não traz item fixo de bolo/doces (vale o que foi digitado no orçamento).
+- A mesma regra (docesDoPacote, em core/engine/pricing.js) passa a ser usada no orçamento em PDF e no contrato, para os dois nunca divergirem.
+- Nenhum SQL no Supabase.
+
 # v2.4.1 — Capa do orçamento e doces do Básico
 
 - Capa do orçamento: a foto fica em cima e o texto embaixo, sem se sobrepor. Antes, ao salvar o PDF, o título e a mensagem podiam ficar por cima da foto. Títulos longos usam letra um pouco menor.

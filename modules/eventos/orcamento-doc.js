@@ -4,6 +4,8 @@
 // fotos reais da Lega e "investimento e reserva" com as duas formas de
 // pagamento, os 3 passos para reservar, a validade e um QR Code do WhatsApp.
 
+import { docesDoPacote } from '../../core/engine/pricing.js';
+
 const esc = (v = '') => String(v ?? '').replace(/[&<>'"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', "'": '&#039;', '"': '&quot;' }[c]));
 const money = v => Number(v || 0).toLocaleString('pt-BR', { style: 'currency', currency: 'BRL' });
 const fromISO = s => { const [y, m, d] = String(s || '').slice(0, 10).split('-').map(Number); return y ? new Date(y, m - 1, d, 12) : null; };
@@ -61,10 +63,12 @@ const DECORACAO = [
   'Bolo e doces personalizados com nome e idade'
 ];
 
-// Pacotes Kids e Básico têm doces tradicionais; os demais, doces personalizados.
-const decoracaoDo = pacote => /kids|b[aá]sico/i.test(String(pacote || ''))
-  ? DECORACAO.map(x => /^Bolo e doces/.test(x) ? 'Bolo e doces tradicionais' : x)
-  : DECORACAO;
+// Bolo e doces seguem o pacote (ver docesDoPacote em core/engine/pricing.js).
+const decoracaoDo = pacote => {
+  const tipo = docesDoPacote(pacote);
+  if (!tipo) return DECORACAO.filter(x => !/^Bolo e doces/.test(x));
+  return tipo === 'tradicionais' ? DECORACAO.map(x => /^Bolo e doces/.test(x) ? 'Bolo e doces tradicionais' : x) : DECORACAO;
+};
 
 // ícones simples em linha (sem dependências)
 const ICON = {
