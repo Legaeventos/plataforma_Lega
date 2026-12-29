@@ -24,7 +24,11 @@ export const TEMAS = {
   azul: { nome: 'Azul aventura', plum: '#16304d', uva: '#2f6aa3', lilas: '#7fb1de', nevoa: '#ecf3fa', creme: '#fafcff', folha: '#e0912f', folhaClara: '#fcefdd', linha: '#dce7f2' },
   dourado: { nome: 'Noite dourada', plum: '#1e1a24', uva: '#9a7429', lilas: '#d6b56b', nevoa: '#f6f0e3', creme: '#fffcf5', folha: '#9a7429', folhaClara: '#f4ead2', linha: '#ece2cc' }
 };
-export const MOSTRAR_PADRAO = { porConvidado: true, avista: true, parcelas: true, horaExtra: true, passos: true };
+// v2.4.3: o valor por convidado começa escondido; aparece só se marcar no editor.
+export const MOSTRAR_PADRAO = { porConvidado: false, avista: true, parcelas: true, horaExtra: true, passos: true };
+// Padrões de tipo salvos antes da v2.4.3 traziam "por convidado" ligado só porque
+// era o padrão antigo; eles não religam a opção. Os salvos depois guardam esta marca.
+export const PADRAO_MOSTRAR_VERSAO = 2;
 // ponto de partida por tipo de festa (a Lega pode trocar e salvar o seu)
 const SUGESTAO_TIPO = {
   'Aniversário infantil': { tema: 'lilas', capa: 'foto-01.jpg', decoracao: ['foto-06.jpg', 'foto-07.jpg', 'foto-09.jpg'] },
@@ -38,7 +42,8 @@ const SUGESTAO_TIPO = {
 export function personalizacaoPadrao(tipo, salvos = {}) {
   const base = { tema: 'lilas', capa: 'foto-01.jpg', gastronomia: ['foto-14.jpg', 'foto-11.jpg', 'foto-13.jpg'], decoracao: ['foto-06.jpg', 'foto-08.jpg', 'foto-09.jpg'], espaco: ['foto-02.jpg', 'foto-03.jpg', 'foto-04.jpg'], mensagem: '', mostrar: { ...MOSTRAR_PADRAO } };
   const sug = SUGESTAO_TIPO[tipo] || {};
-  const salvo = salvos?.[tipo] || salvos?.geral || {};
+  let salvo = salvos?.[tipo] || salvos?.geral || {};
+  if (salvo.mostrar && salvo.mostrarVersao !== PADRAO_MOSTRAR_VERSAO) { const { porConvidado, ...resto } = salvo.mostrar; salvo = { ...salvo, mostrar: resto }; }
   return normalizarPersonalizacao({ ...base, ...sug, ...salvo, mensagem: '' });
 }
 export function normalizarPersonalizacao(p = {}) {

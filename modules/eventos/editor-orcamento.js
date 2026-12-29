@@ -3,7 +3,7 @@
 // orçamento e podem virar o padrão do tipo de festa.
 
 import { readJSON, writeJSON } from '../../js/storage.js';
-import { orcamentoHTML, TEMAS, personalizacaoPadrao, normalizarPersonalizacao } from './orcamento-doc.js';
+import { orcamentoHTML, TEMAS, personalizacaoPadrao, normalizarPersonalizacao, PADRAO_MOSTRAR_VERSAO } from './orcamento-doc.js';
 import { carregarGaleria, CATEGORIAS, urlFoto } from '../../core/engine/galeria.js';
 
 const PADROES_KEY = 'lega.orcamento.padroes';
@@ -104,7 +104,7 @@ export async function abrirEditorOrcamento(ctx) {
     box.querySelector('[data-orc="salvar-padrao"]')?.addEventListener('click', e => {
       if (!tipo) return;
       const todos = padroesSalvos(); const { mensagem, ...semMsg } = P;
-      writeJSON(PADROES_KEY, { ...todos, [tipo]: { ...semMsg, salvoEm: new Date().toISOString() } });
+      writeJSON(PADROES_KEY, { ...todos, [tipo]: { ...semMsg, mostrarVersao: PADRAO_MOSTRAR_VERSAO, salvoEm: new Date().toISOString() } });
       e.currentTarget.textContent = `✓ Padrão de “${tipo}” salvo`;
     });
     box.querySelector('[data-orc="ir-fotos"]')?.addEventListener('click', ev => { ev.preventDefault(); ctx.onSalvar?.(normalizarPersonalizacao(P), tipo); fechar(); location.hash = 'configuracoes'; const t0 = Date.now(); const ir = () => { const el = document.querySelector('#fotosOrcamento'); if (el) el.scrollIntoView({ behavior: 'smooth', block: 'start' }); else if (Date.now() - t0 < 4000) setTimeout(ir, 150); }; setTimeout(ir, 200); });
