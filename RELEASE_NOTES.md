@@ -1,3 +1,10 @@
+# v2.4.3 — Valor por convidado escondido no orçamento
+
+- Orçamento em PDF: o "Por convidado" ao lado do investimento total agora começa desmarcado. Para mostrar, abra Personalizar orçamento → "4. O que mostrar no investimento" e marque "Valor por convidado".
+- Orçamentos que já foram personalizados e salvos com essa opção marcada continuam mostrando o valor (nada muda no que já foi enviado). Orçamentos que nunca passaram pelo editor passam a sair sem o valor.
+- Padrões de tipo de festa salvos antes desta versão não religam o valor por convidado; o resto do padrão (fotos, estilo, outras opções) continua valendo. Se salvar um padrão novo com a opção marcada, ele passa a valer.
+- Nenhum SQL no Supabase.
+
 # v2.4.2 — Contrato segue o pacote nos doces
 
 - Cláusula do objeto (parágrafo primeiro): Lega Kids e Lega Básico agora saem com "bolo e doces tradicionais na mesa principal"; Tour e Transcender continuam com "bolo e doces personalizados, com nome e idade e/ou imagem do tema"; Sob medida não traz item fixo de bolo/doces (vale o que foi digitado no orçamento).
